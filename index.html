@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logo Preview</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="logo-header">
+            <img src="p-logo.svg" alt="P logo" class="logo">
+            <div class="brand-text" id="brand-text">
+                <h1>Promise</h1>
+                <p>Simple, modern clothing brand order now</p>
+            </div>
+        </a>
+
+        <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="nav-links" id="nav-links">
+            <a href="#header2">Home</a>
+            <a href="#cardi">Product</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <script>
+        const toggleButton = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        if (toggleButton && navLinks) {
+            toggleButton.addEventListener('click', () => {
+                const isOpen = navLinks.classList.toggle('open');
+                toggleButton.setAttribute('aria-expanded', isOpen);
+            });
+
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('open');
+                    toggleButton.setAttribute('aria-expanded', 'false');
+                });
+            });
+        }
+    </script>
+
+    <div class="header2" id="header2">
+        <h2>FASHION</h2>
+        <h3>SHOPPING</h3>
+        <p>Welcome to promise fashion store, where style meets quality <br>
+        Discover trendy outfits, timeless classics, and everyday <br> essentials
+        designed to help you look feel your best Your best.</p>
+
+        <button class="order-button">order now</button>
+
+        <img src="store.jfif" alt="Fashion illustration" class="hero-image">
+
+    </section>
+    </div>
+    <section class="cardi" id="cardi">
+        <div class="card">
+         <img src="girl.jpg" class="card-img-top" alt="...">
+         <div class="card-body">
+            <h5 class="card-title">Simple Cloth</h5>
+            <p class="card-text">Make a statement with our simple yet stylish clothing options and check out our latest arrive.</p>
+        <a href="#" class="btn btn-primary">Get it now</a>
+        </div>
+    </div>
+     <div class="card">
+         <img src="images.jpg" class="card-img-top" alt="...">
+         <div class="card-body">
+            <h5 class="card-title">Get this</h5>
+            <p class="card-text">Stay ahead of the curve with our lastest collection featuring a flowing design.</p>
+        <a href="#" class="btn btn-primary">Check outfit</a>
+        </div>
+    </div>
+     <div class="card">
+         <img src="many clothes.jfif" class="card-img-top" alt="...">
+         <div class="card-body">
+            <h5 class="card-title">Chose Your style</h5>
+            <p class="card-text">Select from our wide range of styles and find the perfect fit for you.</p>
+        <a href="#" class="btn btn-primary">Check outfit</a>
+        </div>
+    </div>
+    <div class="card">
+         <img src="women.jfif" class="card-img-top" alt="...">
+         <div class="card-body">
+            <h5 class="card-title">Women Elegance</h5>
+            <p class="card-text">Select from our wide range of styles and find the perfect fit for you.</p>
+        <a href="#" class="btn btn-primary">Check outfit</a>
+        </div>
+    </div>
+    <div class="card">
+         <img src="differ clothes.jfif" class="card-img-top" alt="...">
+         <div class="card-body">
+            <h5 class="card-title">Both Genders</h5>
+            <p class="card-text">Select from our wide range of styles and find the perfect fit for you.</p>
+        <a href="#" class="btn btn-primary">Check outfit</a>
+        </div>
+    </div>
+    <div class="card">
+         <img src="black clothes.jfif" class="card-img-top" alt="...">
+         <div class="card-body">
+            <h5 class="card-title">Different Style</h5>
+            <p class="card-text">Select from our wide range of styles and find the perfect fit for you.</p>
+        <a href="#" class="btn btn-primary">Check outfit</a>
+        </div>
+    </div>
+    </section>
+
+    <div class="about" id="about">
+        <h4>About Us</h4>
+        <div class="about-content">
+            <p>Welcome to our fashion store! We are dedicated to providing <br> high-quality 
+            clothing and accessories that help you express your unique style. 
+            Our team <br> of fashion experts is committed to bringing you the 
+            latest trends and timeless classics. <br> you can trust us  to deliver the best fashion experience
+            we can offer greater clothing options.</p>
+
+            <img src="girl.jpg" alt="fashion illustration" class="about-image">
+            <img src="many clothes.jfif" alt="fashion illustration" class="about-image">
+        </div>
+    </div>
+
+    <section class="contact-section" id="contact">
+        <div class="contact-card">
+            <div class="contact-info">
+                <h2>Contact Us</h2>
+                <p>We'd love to hear from you. Reach out for orders, styling advice, or any questions.</p>
+                <ul>
+                    <li>Email: promise@example.com</li>
+                    <li>Phone: +234 90391 35318</li>
+                    <li>Location: Abuja, Nigeria</li>
+                </ul>
+
+            </div>
+
+            <form class="contact-form" action="/send-email" method="post">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <div class="contact-popup" id="contact-popup" aria-hidden="true">
+        <div class="contact-popup__content" role="dialog" aria-modal="true" aria-labelledby="contact-popup-title">
+            <button class="contact-popup__close" id="close-popup" aria-label="Close popup">&times;</button>
+            <h3 id="contact-popup-title">Thanks for checking out the outfit</h3>
+            <p>Thanks for getting this outfit. Please message us or call us to get your outfit.</p>
+            <p><strong>Phone:</strong> +234 90391 35318</p>
+            <p><strong>Email:</strong> promise@example.com</p>
+        </div>
+    </div>
+
+    <script>
+        const popup = document.getElementById('contact-popup');
+        const closePopupButton = document.getElementById('close-popup');
+        const outfitButtons = document.querySelectorAll('.btn-primary');
+
+        outfitButtons.forEach(button => {
+            button.addEventListener('click', (event) => {
+                event.preventDefault();
+                popup.classList.add('show');
+                popup.setAttribute('aria-hidden', 'false');
+            });
+        });
+
+        if (closePopupButton) {
+            closePopupButton.addEventListener('click', () => {
+                popup.classList.remove('show');
+                popup.setAttribute('aria-hidden', 'true');
+            });
+        }
+
+        if (popup) {
+            popup.addEventListener('click', (event) => {
+                if (event.target === popup) {
+                    popup.classList.remove('show');
+                    popup.setAttribute('aria-hidden', 'true');
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
